@@ -8,14 +8,26 @@ using System.Xml.Linq;
 
 namespace Text_adventure
 {
+    public class Equpment
+    {
+        public string Name { get; set; }
+        public int[] Damage { get; set; }
+        public string[] Use {  get; set; }
+        public Equpment(string name, int[] damage, string[] use)
+        {
+            Name = name;
+            Damage = damage;
+            Use = use; 
+        }
+    }
     public class Caracter
     {
         static string Name {  get; set; }
         static int Hp { get; set; }
         static int Coziness { get; set; }
         static int Level { get; set; }
-        static List<string> Equpment { get; set; }
-        public Caracter(string name, int hp, int coziness, int level, List<string> equpment)
+        public Equpment[] Equpment { get; set; }
+        public Caracter(string name, int hp, int coziness, int level, Equpment[] equpment)
         {
             Name = name;
             Hp = hp;
@@ -23,10 +35,141 @@ namespace Text_adventure
             Level = level;
             Equpment = equpment;
         }
+        public int Use()
+        {
+            int ret = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"{i}) {Equpment[i]}");
+            }
+            Console.Write("> ");
+            int v = Convert.ToInt32(Console.ReadLine());
+            switch(v)
+            {
+                case 1:
+                    {
+                        Console.WriteLine();
+                        for (int i = 0; i < 3; i++)
+                        {
+                            Console.WriteLine($"{i}) {Equpment[1].Use[i]}");
+                        }
+                        Console.Write("> ");
+                        int b = Convert.ToInt32(Console.ReadLine());
+                        switch(b)
+                        {
+                            case 1:
+                                {
+                                    ret = Equpment[1].Damage[1];
+                                    break;
+                                }
+                            case 2:
+                                {
+                                    ret = Equpment[1].Damage[2];
+                                    break;
+                                }
+                            case 3:
+                                {
+                                    ret = Equpment[1].Damage[3];
+                                    break;
+                                }
+                        }
+                        break;  
+                    }
+                case 2:
+                    {
+                        Console.WriteLine();
+                        for (int i = 0; i < 3; i++)
+                        {
+                            Console.WriteLine($"{i}) {Equpment[2].Use[i]}");
+                        }
+                        Console.Write("> ");
+                        int b = Convert.ToInt32(Console.ReadLine());
+                        switch (b)
+                        {
+                            case 1:
+                                {
+                                    ret = Equpment[2].Damage[1];
+                                    break;
+                                }
+                            case 2:
+                                {
+                                    ret = Equpment[2].Damage[2];
+                                    break;
+                                }
+                            case 3:
+                                {
+                                    ret = Equpment[2].Damage[3];
+                                    break;
+                                }
+                        }
+                        break;
+                    }
+                case 3:
+                    {
+                        Console.WriteLine();
+                        for (int i = 0; i < 3; i++)
+                        {
+                            Console.WriteLine($"{i}) {Equpment[3].Use[i]}");
+                        }
+                        Console.Write("> ");
+                        int b = Convert.ToInt32(Console.ReadLine());
+                        switch (b)
+                        {
+                            case 1:
+                                {
+                                    ret = Equpment[3].Damage[1];
+                                    break;
+                                }
+                            case 2:
+                                {
+                                    ret = Equpment[3].Damage[2];
+                                    break;
+                                }
+                            case 3:
+                                {
+                                    ret = Equpment[3].Damage[3];
+                                    break;
+                                }
+                        }
+                        break;
+                    }
+            }
+            return 1;
+        }
+    }
+    public class Enemy
+    {
+        static string Name { get; set; }
+        static int Hp { get; set; }
+        static int Level { get; set; }
+        static string Type { get; set; }
+        public Enemy(string name, int hp, int level, string type)
+        {
+            Name = name;
+            Hp = hp;
+            Level = level;
+            Type = type;
+        }
+        public string Tame()
+        {
+            string a = "";
+            if (Hp <= 0)
+            {
+                a = "frendly";
+            }
+            return a;
+        }
     }
     internal class Program
     {
-        
+        static Caracter You {  get; set; }
+
+        static void Batle(Enemy eny)
+        {
+            Console.Clear();
+            Console.WriteLine("What tool do you wnat to do?");
+            
+        }
         static int MainMenu()
         {
             Console.Clear();
@@ -69,9 +212,9 @@ namespace Text_adventure
                     {
                         case 1:
                             {
-                                List<string> eq = new List<string>();
-                                eq.Add("hand");
-                                Caracter you = new Caracter(CaracterCreation(), 10, 20, 0, eq);
+                                Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }) };
+                                You = new Caracter(CaracterCreation(), 10, 20, 0, eq);
+                                You.Use();
                                 break;
                             }
                         case 3:
