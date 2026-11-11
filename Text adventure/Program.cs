@@ -22,133 +22,58 @@ namespace Text_adventure
     }
     public class Caracter
     {
-        static string Name {  get; set; }
-        static int Hp { get; set; }
-        static int Coziness { get; set; }
-        static int Level { get; set; }
+        public string Name {  get; set; }
+        public int Hp { get; set; }
+        public int Coziness { get; set; }
+        public int Level { get; set; }
+        public int Xp { get; set; }
         public Equpment[] Equpment { get; set; }
-        public Caracter(string name, int hp, int coziness, int level, Equpment[] equpment)
+        public Caracter(string name, int hp, int coziness, int level, Equpment[] equpment, int xp = 0)
         {
             Name = name;
             Hp = hp;
             Coziness = coziness;
             Level = level;
             Equpment = equpment;
+            Xp = xp;
         }
         public int Use()
         {
             int ret = 0;
             for (int i = 0; i < 3; i++)
             {
-                Console.WriteLine($"{i}) {Equpment[i]}");
+                Console.WriteLine($"{i+1}) {Equpment[i].Name}");
             }
             Console.Write("> ");
             int v = Convert.ToInt32(Console.ReadLine());
-            switch(v)
-            {
-                case 1:
-                    {
+            
                         Console.WriteLine();
                         for (int i = 0; i < 3; i++)
                         {
-                            Console.WriteLine($"{i}) {Equpment[1].Use[i]}");
+                            Console.WriteLine($"{i+1}) {Equpment[v-1].Use[i]}");
                         }
                         Console.Write("> ");
                         int b = Convert.ToInt32(Console.ReadLine());
-                        switch(b)
-                        {
-                            case 1:
-                                {
-                                    ret = Equpment[1].Damage[1];
-                                    break;
-                                }
-                            case 2:
-                                {
-                                    ret = Equpment[1].Damage[2];
-                                    break;
-                                }
-                            case 3:
-                                {
-                                    ret = Equpment[1].Damage[3];
-                                    break;
-                                }
-                        }
-                        break;  
-                    }
-                case 2:
-                    {
-                        Console.WriteLine();
-                        for (int i = 0; i < 3; i++)
-                        {
-                            Console.WriteLine($"{i}) {Equpment[2].Use[i]}");
-                        }
-                        Console.Write("> ");
-                        int b = Convert.ToInt32(Console.ReadLine());
-                        switch (b)
-                        {
-                            case 1:
-                                {
-                                    ret = Equpment[2].Damage[1];
-                                    break;
-                                }
-                            case 2:
-                                {
-                                    ret = Equpment[2].Damage[2];
-                                    break;
-                                }
-                            case 3:
-                                {
-                                    ret = Equpment[2].Damage[3];
-                                    break;
-                                }
-                        }
-                        break;
-                    }
-                case 3:
-                    {
-                        Console.WriteLine();
-                        for (int i = 0; i < 3; i++)
-                        {
-                            Console.WriteLine($"{i}) {Equpment[3].Use[i]}");
-                        }
-                        Console.Write("> ");
-                        int b = Convert.ToInt32(Console.ReadLine());
-                        switch (b)
-                        {
-                            case 1:
-                                {
-                                    ret = Equpment[3].Damage[1];
-                                    break;
-                                }
-                            case 2:
-                                {
-                                    ret = Equpment[3].Damage[2];
-                                    break;
-                                }
-                            case 3:
-                                {
-                                    ret = Equpment[3].Damage[3];
-                                    break;
-                                }
-                        }
-                        break;
-                    }
-            }
-            return 1;
+                        ret = Equpment[v - 1].Damage[b-1];
+            Console.ReadLine();
+            return ret;
+            }    
         }
-    }
+    
     public class Enemy
     {
-        static string Name { get; set; }
-        static int Hp { get; set; }
+        public string Name { get; set; }
+        public int Hp { get; set; }
         static int Level { get; set; }
         static string Type { get; set; }
-        public Enemy(string name, int hp, int level, string type)
+        public int Damage { get; set; }
+        public Enemy(string name, int hp,int damage, int level, string type)
         {
             Name = name;
             Hp = hp;
             Level = level;
             Type = type;
+            Damage = damage;
         }
         public string Tame()
         {
@@ -162,13 +87,32 @@ namespace Text_adventure
     }
     internal class Program
     {
-        static Caracter You {  get; set; }
+        static Caracter You { get; set; }
 
         static void Batle(Enemy eny)
         {
+            bool run = true;
             Console.Clear();
-            Console.WriteLine("What tool do you wnat to do?");
-            
+            while (run)
+            {
+                Console.WriteLine($"{You.Name}: {You.Hp}; {eny.Name}: {eny.Hp}");
+                Console.WriteLine("What tool do you wnat to do?");
+                eny.Hp = eny.Hp - You.Use();
+                if ("frendly" == eny.Tame())
+                {
+                    Console.WriteLine($"The{eny.Name} got tamed.");
+                    run = false;
+                }
+                You.Hp = You.Hp - eny.Damage;
+                if (You.Hp <= 0)
+                {
+                    Console.WriteLine("You died.");
+                    run = false;
+                }
+            }
+
+
+
         }
         static int MainMenu()
         {
@@ -197,24 +141,24 @@ namespace Text_adventure
             string name = Console.ReadLine();
             Console.WriteLine($"Welcome {name}. I don't know where you came from but you were knocked out when I foundyou.");
             Console.WriteLine("I brougth you to my litle home. We are in the forest of Safe Haven. I hope I anserd all of your questions.");
-            return name;       
+            return name;
         }
-        
+
         static void Main(string[] args)
         {
             bool run = true;
-
+            Enemy Wulf = new Enemy("Wulf", 12, 2, 1, "beast");
             do
             {
                 try
                 {
-                    switch(MainMenu())
+                    switch (MainMenu())
                     {
                         case 1:
                             {
                                 Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }) };
                                 You = new Caracter(CaracterCreation(), 10, 20, 0, eq);
-                                You.Use();
+                                Batle(Wulf);
                                 break;
                             }
                         case 3:
@@ -237,7 +181,7 @@ namespace Text_adventure
                 Console.ReadLine();
             }
             while (run);
-            
+
         }
     }
 }
