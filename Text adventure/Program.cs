@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using System.Runtime.Remoting.Channels;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Newtonsoft.Json;
 
 namespace Text_adventure
 {
@@ -25,15 +27,17 @@ namespace Text_adventure
         public string Name {  get; set; }
         public int Hp { get; set; }
         public int Coziness { get; set; }
+        public List<Friend> Friends { get; set; }
         public int Level { get; set; }
         public int Xp { get; set; }
         public Equpment[] Equpment { get; set; }
-        public Caracter(string name, int hp, int coziness, int level, Equpment[] equpment, int xp = 0)
+        public Caracter(string name, int hp, int coziness, int level, Equpment[] equpment,int xp = 0)
         {
             Name = name;
             Hp = hp;
             Coziness = coziness;
             Level = level;
+            Friends = new List<Friend>();
             Equpment = equpment;
             Xp = xp;
         }
@@ -54,18 +58,29 @@ namespace Text_adventure
                         }
                         Console.Write("> ");
                         int b = Convert.ToInt32(Console.ReadLine());
-                        ret = Equpment[v - 1].Damage[b-1];
-            Console.ReadLine();
+                        ret = Equpment[v - 1].Damage[b-1]*Level;
             return ret;
-            }    
+            }
+        public void LevelUpC()
+        {
+            if (Xp > 100)
+            {
+                Xp = 0;
+                Level += 1;
+                Console.Clear();
+                Console.WriteLine($"You leveled up to {Level}. \n Nex level 0/100 Xp.");
+                Console.ReadLine();
+            }
         }
+    }
+    
     
     public class Enemy
     {
         public string Name { get; set; }
         public int Hp { get; set; }
-        static int Level { get; set; }
-        static string Type { get; set; }
+        public int Level { get; set; }
+        public string Type { get; set; }
         public int Damage { get; set; }
         public Enemy(string name, int hp,int damage, int level, string type)
         {
@@ -85,34 +100,75 @@ namespace Text_adventure
             return a;
         }
     }
+    public class Friend
+    {
+        public string Name { get; set; }
+        public int Level { get; set; }
+        public string Type { get; set; }
+        public int Healing { get; set; }
+        public Enemy Usedtobee { get; set; }
+
+        public Friend(string name, int level, string type, int healing ,Enemy usedtobee)
+        {
+            Name = name;
+            Level = level;
+            Type = type;
+            Healing = healing;
+            Usedtobee = usedtobee;
+        }
+        public void Print()
+        {
+            Console.WriteLine($" Name: {Name} \n Level: {Level} \n Type: {Type} \n Healing: {Healing} \n Used to bee: {Usedtobee}");
+        }
+    }
     internal class Program
     {
+        static Random random = new Random();
+        static List<Enemy> enemys { get; set; }
         static Caracter You { get; set; }
 
-        static void Batle(Enemy eny)
+        static void Batle(List<Enemy> enemys)
         {
+            Enemy eny = enemys[random.Next(0,enemys.Count())];
             bool run = true;
-            Console.Clear();
             while (run)
             {
+                Console.Clear();
                 Console.WriteLine($"{You.Name}: {You.Hp}; {eny.Name}: {eny.Hp}");
                 Console.WriteLine("What tool do you wnat to do?");
                 eny.Hp = eny.Hp - You.Use();
                 if ("frendly" == eny.Tame())
                 {
-                    Console.WriteLine($"The{eny.Name} got tamed.");
+                    Console.WriteLine($"The {eny.Name} got tamed.");
+                    Friend f = new Friend(eny.Name, eny.Level, eny.Type, eny.Damage, eny);
+                    You.Friends.Add(f);
+                    Console.WriteLine($"You gaine {eny.Level * eny.Damage* You.Coziness} Xp");
+                    You.Xp += eny.Level * eny.Damage*You.Coziness;
+                    You.LevelUpC();
                     run = false;
+                    Console.ReadLine();
                 }
-                You.Hp = You.Hp - eny.Damage;
+                else
+                {
+                    You.Hp = You.Hp - eny.Damage;
+                }
                 if (You.Hp <= 0)
                 {
                     Console.WriteLine("You died.");
                     run = false;
                 }
             }
-
-
-
+            
+        }
+        static void Healing()
+        {
+            Console.WriteLine("Rest adventurer all of your friends are here.");
+            foreach (Friend friend in You.Friends)
+            {
+                Console.WriteLine($"Got healed for {friend.Healing} from {friend.Name}");
+                You.Hp += friend.Healing;
+            }
+           Console.WriteLine("Are you ready to continue?");
         }
         static int MainMenu()
         {
@@ -141,13 +197,13 @@ namespace Text_adventure
             string name = Console.ReadLine();
             Console.WriteLine($"Welcome {name}. I don't know where you came from but you were knocked out when I foundyou.");
             Console.WriteLine("I brougth you to my litle home. We are in the forest of Safe Haven. I hope I anserd all of your questions.");
+            Console.ReadLine();
             return name;
         }
 
         static void Main(string[] args)
         {
             bool run = true;
-            Enemy Wulf = new Enemy("Wulf", 12, 2, 1, "beast");
             do
             {
                 try
@@ -156,9 +212,29 @@ namespace Text_adventure
                     {
                         case 1:
                             {
-                                Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }) };
-                                You = new Caracter(CaracterCreation(), 10, 20, 0, eq);
-                                Batle(Wulf);
+                                Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Ball", new int[] { 10, 3, 2 }, new string[] { "Trow", "Put down", "Roll" }) };
+                                You = new Caracter(CaracterCreation(), 10, 20, 1, eq);
+                                bool alive = true;
+                                while (alive)
+                                {
+                                    enemys = JsonConvert.DeserializeObject<List<Enemy>>(File.ReadAllText("enemys.json"));
+                                    try
+                                    {
+                                        Batle(enemys);
+                                        if (You.Hp > 0)
+                                        {
+                                            Healing();
+                                            Console.ReadLine();
+                                        }
+                                        else alive = false;
+
+                                    }
+                                    catch (Exception e)
+                                    {
+                                        Console.WriteLine("Try using a valid nunber.");
+                                    }
+                                enemys.Clear();
+                                }
                                 break;
                             }
                         case 3:
