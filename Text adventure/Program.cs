@@ -126,6 +126,7 @@ namespace Text_adventure
         static Random random = new Random();
         static List<Enemy> enemys { get; set; }
         static Caracter You { get; set; }
+        static int dificulty { get; set;  }
 
         static void Batle(List<Enemy> enemys)
         {
@@ -150,7 +151,7 @@ namespace Text_adventure
                 }
                 else
                 {
-                    You.Hp = You.Hp - eny.Damage;
+                    You.Hp = You.Hp - eny.Damage + dificulty;
                 }
                 if (You.Hp <= 0)
                 {
@@ -159,6 +160,27 @@ namespace Text_adventure
                 }
             }
             
+        }
+        static void build()
+        {
+            
+        }
+        static void Camp()
+        {
+            Console.Clear();
+            Console.WriteLine("Hi adwenturer. \n Do you need rest or anything else?");
+            Console.WriteLine("1) Sleep");
+            int v = Convert.ToInt32(Console.ReadLine());
+            switch(v)
+            {
+                case 1:
+                    {
+                        Console.WriteLine("Rest whell my friend.");
+                        You.Coziness += 10;
+                        Healing();
+                        break;
+                    }
+            }
         }
         static void Healing()
         {
@@ -186,7 +208,7 @@ namespace Text_adventure
             Console.Clear();
             Console.WriteLine("Wecome to settings. I hope you found what you need.");
             Console.WriteLine("1) Sound");
-            Console.WriteLine("2) Style");
+            Console.WriteLine("2) Dificulty");
             Console.WriteLine("3) Light");
         }
         static string CaracterCreation()
@@ -203,6 +225,7 @@ namespace Text_adventure
 
         static void Main(string[] args)
         {
+            dificulty = 3;
             bool run = true;
             do
             {
@@ -220,13 +243,19 @@ namespace Text_adventure
                                     enemys = JsonConvert.DeserializeObject<List<Enemy>>(File.ReadAllText("enemys.json"));
                                     try
                                     {
-                                        Batle(enemys);
+                                        List<Enemy> awalabel = new List<Enemy>();
+                                        foreach (Enemy enemy in enemys)
+                                        {
+                                            if (enemy.Level <= You.Level) awalabel.Add(enemy);
+                                        }
+                                        Batle(awalabel);
                                         if (You.Hp > 0)
                                         {
                                             Healing();
                                             Console.ReadLine();
                                         }
                                         else alive = false;
+                                        if (You.Xp == 0) Camp();
 
                                     }
                                     catch (Exception e)
@@ -240,6 +269,41 @@ namespace Text_adventure
                         case 3:
                             {
                                 Setting();
+                                int v = Convert.ToInt32(Console.ReadLine());
+                                switch (v)
+                                {
+                                    case 2:
+                                        {
+                                            Console.Clear();
+                                            Console.WriteLine("What dificulty yo wan't to play at?");
+                                            Console.WriteLine("1) Easy");
+                                            Console.WriteLine("2) Normal (Default)");
+                                            Console.WriteLine("3) Hard");
+                                            int g = Convert.ToInt32(Console.ReadLine());
+                                            switch(g)
+                                            {
+                                                case 1 :
+                                                    {
+                                                        Console.WriteLine("Dificulti set Easy");
+                                                        dificulty = 1;
+                                                        break;
+                                                    }
+                                                case 2:
+                                                    {
+                                                        Console.WriteLine("Dificulty set Normal");
+                                                        dificulty = 3;
+                                                        break;
+                                                    }
+                                                case 3:
+                                                    {
+                                                        Console.WriteLine("Dificulty set Har");
+                                                        dificulty = 6;
+                                                        break;
+                                                    }
+                                            }
+                                            break;
+                                        }
+                                }
                                 break;
                             }
                         case 4:
