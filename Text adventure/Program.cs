@@ -7,6 +7,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Newtonsoft.Json;
+using System.Diagnostics.SymbolStore;
+using System.Xml.Serialization;
+using System.Diagnostics;
 
 namespace Text_adventure
 {
@@ -22,16 +25,46 @@ namespace Text_adventure
             Use = use; 
         }
     }
+    public class Building
+    {
+        public string Name { get; set; }
+        public int Cost { get; set; }
+        public string Type { get; set; } // like helaing ect
+        public string ForType { get; set; } // like beast and ather tings
+        public int Incrument {  get; set; }
+
+        public Building(string name, int cost, string type, string fortype, int incrument)
+        {
+            Name = name;
+            Cost = cost;
+            Type = type;
+            ForType = fortype;
+            Incrument = incrument;
+        }
+        public void Print()
+        {
+            Console.WriteLine("==================================");
+            Console.WriteLine($"Building name: {Name}");
+            Console.WriteLine($"       Cost:{Cost}");
+            Console.WriteLine($"       Type:{Type}");
+            Console.WriteLine($"Friend type:{ForType}");
+            Console.WriteLine($"     Amount:{Incrument}");
+            Console.WriteLine("==================================");
+        }
+
+    }
+    
     public class Caracter
     {
         public string Name {  get; set; }
         public int Hp { get; set; }
-        public int Coziness { get; set; }
+        public double Coziness { get; set; }
         public List<Friend> Friends { get; set; }
         public int Level { get; set; }
         public int Xp { get; set; }
         public Equpment[] Equpment { get; set; }
-        public Caracter(string name, int hp, int coziness, int level, Equpment[] equpment,int xp = 0)
+        public List<Building> Built {  get; set; }
+        public Caracter(string name, int hp, double coziness, int level, Equpment[] equpment,int xp = 0, List<Building> built = null)
         {
             Name = name;
             Hp = hp;
@@ -40,6 +73,25 @@ namespace Text_adventure
             Friends = new List<Friend>();
             Equpment = equpment;
             Xp = xp;
+            Built = built;
+        }
+        public void NewBuilding(Building built)
+        {
+            bool non = true;
+            foreach(Friend friend in Friends)
+            {
+                if (friend.Type == built.ForType)
+                {
+                    friend.Healing += built.Incrument;
+                    non = false;
+                }
+            }
+            if (non) Console.WriteLine("No walid friends to upgrade");
+            else
+            {
+                Console.WriteLine("Building built and friends powerd up.");
+                Built.Add(built);
+            }
         }
         public int Use()
         {
@@ -127,6 +179,8 @@ namespace Text_adventure
         static List<Enemy> enemys { get; set; }
         static Caracter You { get; set; }
         static int dificulty { get; set;  }
+        static List<Building> AwalabelBuildings { get; set; }
+        static List<Building> LoadedB {  get; set; }
 
         static void Batle(List<Enemy> enemys)
         {
@@ -144,14 +198,14 @@ namespace Text_adventure
                     Friend f = new Friend(eny.Name, eny.Level, eny.Type, eny.Damage, eny);
                     You.Friends.Add(f);
                     Console.WriteLine($"You gaine {eny.Level * eny.Damage* You.Coziness} Xp");
-                    You.Xp += eny.Level * eny.Damage*You.Coziness;
+                    You.Xp += Convert.ToInt32(eny.Level * eny.Damage * You.Coziness);
                     You.LevelUpC();
                     run = false;
                     Console.ReadLine();
                 }
                 else
                 {
-                    You.Hp = You.Hp - eny.Damage + dificulty;
+                    You.Hp -=  (eny.Damage + dificulty);
                 }
                 if (You.Hp <= 0)
                 {
@@ -161,23 +215,73 @@ namespace Text_adventure
             }
             
         }
+        static void Refereshbuilding()
+        {
+            AwalabelBuildings.Clear();
+            foreach (Building b in LoadedB)
+            {
+                bool loaded = false;
+                foreach (Building built in You.Built)
+                {
+                    if (built.Type ==  b.Type) loaded = true;
+                    if (built.Name == b.Name) loaded = true;
+                }
+                if (!loaded)
+                {
+                    AwalabelBuildings.Add(b);
+                }
+            }
+        }
         static void build()
         {
-            
+            Refereshbuilding();
+            foreach (Building b in AwalabelBuildings)
+            {
+                b.Print();
+            }
+            Console.WriteLine("Wich one do you want to build?(4-none)");
+            int v = Convert.ToInt32(Console.ReadLine());
+            switch(v)
+            {
+                case 1:
+                    {
+                        You.NewBuilding(AwalabelBuildings[1]);
+                        AwalabelBuildings.Remove(AwalabelBuildings[1]);
+                        break;
+                    }
+                case 2:
+                    {
+                        You.NewBuilding(AwalabelBuildings[2]);
+                        AwalabelBuildings.Remove(AwalabelBuildings[2]);
+                        break;
+                    }
+                case 3:
+                    {
+                        You.NewBuilding(AwalabelBuildings[3]);
+                        AwalabelBuildings.Remove(AwalabelBuildings[3]);
+                        break;
+                    }
+            }
         }
         static void Camp()
         {
             Console.Clear();
             Console.WriteLine("Hi adwenturer. \n Do you need rest or anything else?");
             Console.WriteLine("1) Sleep");
+            Console.WriteLine("2) Build");
             int v = Convert.ToInt32(Console.ReadLine());
             switch(v)
             {
                 case 1:
                     {
                         Console.WriteLine("Rest whell my friend.");
-                        You.Coziness += 10;
+                        You.Coziness += 0.1;
                         Healing();
+                        break;
+                    }
+                case 2:
+                    {
+                        build();
                         break;
                     }
             }
@@ -188,7 +292,7 @@ namespace Text_adventure
             foreach (Friend friend in You.Friends)
             {
                 Console.WriteLine($"Got healed for {friend.Healing} from {friend.Name}");
-                You.Hp += friend.Healing;
+                You.Hp += Convert.ToInt32(friend.Healing * You.Coziness);
             }
            Console.WriteLine("Are you ready to continue?");
         }
@@ -225,6 +329,7 @@ namespace Text_adventure
 
         static void Main(string[] args)
         {
+            LoadedB = JsonConvert.DeserializeObject<List<Building>>(File.ReadAllText("buildings.json"));
             dificulty = 3;
             bool run = true;
             do
@@ -236,7 +341,7 @@ namespace Text_adventure
                         case 1:
                             {
                                 Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Ball", new int[] { 10, 3, 2 }, new string[] { "Trow", "Put down", "Roll" }) };
-                                You = new Caracter(CaracterCreation(), 10, 20, 1, eq);
+                                You = new Caracter(CaracterCreation(), 10, 1, 1, eq);
                                 bool alive = true;
                                 while (alive)
                                 {
@@ -296,7 +401,7 @@ namespace Text_adventure
                                                     }
                                                 case 3:
                                                     {
-                                                        Console.WriteLine("Dificulty set Har");
+                                                        Console.WriteLine("Dificulty set Hard");
                                                         dificulty = 6;
                                                         break;
                                                     }

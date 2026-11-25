@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path="Text adventure/bin/Debug/buildings.json" />
     <File Path="Text adventure/bin/Debug/enemys.json" />
   </Folder>
   <Project Path="Text adventure/Text adventure.csproj" Id="70a72652-d627-4c2a-b0dc-3bd96de2acf5" />
