@@ -2,14 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
-using System.Runtime.Remoting.Channels;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using Newtonsoft.Json;
-using System.Diagnostics.SymbolStore;
-using System.Xml.Serialization;
-using System.Diagnostics;
 
 namespace Text_adventure
 {
@@ -64,7 +57,8 @@ namespace Text_adventure
         public int Xp { get; set; }
         public Equpment[] Equpment { get; set; }
         public List<Building> Built {  get; set; }
-        public Caracter(string name, int hp, double coziness, int level, Equpment[] equpment,int xp = 0, List<Building> built = null)
+        public int Money { get; set; }
+        public Caracter(string name, int hp, double coziness, int level, Equpment[] equpment, int xp = 0, List<Building> built = null, int money = 10)
         {
             Name = name;
             Hp = hp;
@@ -74,6 +68,7 @@ namespace Text_adventure
             Equpment = equpment;
             Xp = xp;
             Built = built;
+            Money = money;
         }
         public void NewBuilding(Building built)
         {
@@ -115,7 +110,7 @@ namespace Text_adventure
             }
         public void LevelUpC()
         {
-            if (Xp > 100)
+            if (Xp > Level*10)
             {
                 Xp = 0;
                 Level += 1;
@@ -189,7 +184,7 @@ namespace Text_adventure
             while (run)
             {
                 Console.Clear();
-                Console.WriteLine($"{You.Name}: {You.Hp}; {eny.Name}: {eny.Hp}");
+                Console.WriteLine($"{You.Name}: {You.Hp}; {You.Xp}/{You.Level*10} {eny.Name, 10}: {eny.Hp}");
                 Console.WriteLine("What tool do you wnat to do?");
                 eny.Hp = eny.Hp - You.Use();
                 if ("frendly" == eny.Tame())
@@ -199,6 +194,7 @@ namespace Text_adventure
                     You.Friends.Add(f);
                     Console.WriteLine($"You gaine {eny.Level * eny.Damage* You.Coziness} Xp");
                     You.Xp += Convert.ToInt32(eny.Level * eny.Damage * You.Coziness);
+                    You.Money += eny.Level * 2;
                     You.LevelUpC();
                     run = false;
                     Console.ReadLine();
@@ -217,14 +213,17 @@ namespace Text_adventure
         }
         static void Refereshbuilding()
         {
-            AwalabelBuildings.Clear();
+            if (AwalabelBuildings != null) AwalabelBuildings.Clear();
             foreach (Building b in LoadedB)
             {
                 bool loaded = false;
-                foreach (Building built in You.Built)
+                if (You.Built != null)
                 {
-                    if (built.Type ==  b.Type) loaded = true;
-                    if (built.Name == b.Name) loaded = true;
+                    foreach (Building built in You.Built)
+                    {
+                        if (built.Type == b.Type) loaded = true;
+                        if (built.Name == b.Name) loaded = true;
+                    }
                 }
                 if (!loaded)
                 {
@@ -245,20 +244,45 @@ namespace Text_adventure
             {
                 case 1:
                     {
-                        You.NewBuilding(AwalabelBuildings[1]);
-                        AwalabelBuildings.Remove(AwalabelBuildings[1]);
+                        if (AwalabelBuildings[1].Cost <= You.Money)
+                        {
+                            You.NewBuilding(AwalabelBuildings[1]);
+                            AwalabelBuildings.Remove(AwalabelBuildings[1]);
+                            You.Money -= AwalabelBuildings[1].Cost;
+                        }
+                        else
+                        {
+                            Console.WriteLine("You dont have the founds to buld this.");
+                        }
+
                         break;
                     }
                 case 2:
                     {
-                        You.NewBuilding(AwalabelBuildings[2]);
-                        AwalabelBuildings.Remove(AwalabelBuildings[2]);
+                        if (AwalabelBuildings[2].Cost <= You.Money)
+                        {
+                            You.NewBuilding(AwalabelBuildings[2]);
+                            AwalabelBuildings.Remove(AwalabelBuildings[2]);
+                            You.Money -= AwalabelBuildings[2].Cost;
+                        }
+                        else
+                        {
+                            Console.WriteLine("You dont have the founds to buld this.");
+                        }
                         break;
                     }
                 case 3:
                     {
-                        You.NewBuilding(AwalabelBuildings[3]);
-                        AwalabelBuildings.Remove(AwalabelBuildings[3]);
+                        if (AwalabelBuildings[3].Cost <= You.Money)
+                        {
+                            You.NewBuilding(AwalabelBuildings[3]);
+                            AwalabelBuildings.Remove(AwalabelBuildings[3]);
+                            You.Money -= AwalabelBuildings[3].Cost;
+                        }
+                        else
+                        {
+                            Console.WriteLine("You dont have the founds to buld this.");
+                        }
                         break;
                     }
             }
