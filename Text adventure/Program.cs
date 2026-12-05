@@ -67,7 +67,7 @@ namespace Text_adventure
             Friends = new List<Friend>();
             Equpment = equpment;
             Xp = xp;
-            Built = built;
+            Built = built ?? new List<Building>();
             Money = money;
         }
         public void NewBuilding(Building built)
@@ -251,11 +251,11 @@ namespace Text_adventure
             {
                 case 1:
                     {
-                        if (AwalabelBuildings[1].Cost <= You.Money)
+                        if (AwalabelBuildings[0].Cost <= You.Money)
                         {
-                            You.NewBuilding(AwalabelBuildings[1]);
-                            AwalabelBuildings.Remove(AwalabelBuildings[1]);
-                            You.Money -= AwalabelBuildings[1].Cost;
+                            You.Money -= AwalabelBuildings[0].Cost;
+                            You.NewBuilding(AwalabelBuildings[0]);
+                            AwalabelBuildings.Remove(AwalabelBuildings[0]);
                         }
                         else
                         {
@@ -266,11 +266,11 @@ namespace Text_adventure
                     }
                 case 2:
                     {
-                        if (AwalabelBuildings[2].Cost <= You.Money)
+                        if (AwalabelBuildings[1].Cost <= You.Money)
                         {
-                            You.NewBuilding(AwalabelBuildings[2]);
-                            AwalabelBuildings.Remove(AwalabelBuildings[2]);
-                            You.Money -= AwalabelBuildings[2].Cost;
+                            You.NewBuilding(AwalabelBuildings[1]);
+                            You.Money -= AwalabelBuildings[1].Cost;
+                            AwalabelBuildings.Remove(AwalabelBuildings[1]);
                         }
                         else
                         {
@@ -280,11 +280,11 @@ namespace Text_adventure
                     }
                 case 3:
                     {
-                        if (AwalabelBuildings[3].Cost <= You.Money)
+                        if (AwalabelBuildings[2].Cost <= You.Money)
                         {
-                            You.NewBuilding(AwalabelBuildings[3]);
-                            AwalabelBuildings.Remove(AwalabelBuildings[3]);
-                            You.Money -= AwalabelBuildings[3].Cost;
+                            You.NewBuilding(AwalabelBuildings[2]);
+                            You.Money -= AwalabelBuildings[2].Cost;
+                            AwalabelBuildings.Remove(AwalabelBuildings[2]);
                         }
                         else
                         {
@@ -324,7 +324,7 @@ namespace Text_adventure
             foreach (Friend friend in You.Friends)
             {
                 Console.WriteLine($"Got healed for {friend.Healing} from {friend.Name}");
-                You.Hp += Convert.ToInt32(friend.Healing * You.Coziness);
+                You.Hp += Convert.ToInt32((friend.Healing * You.Coziness)/dificulty);
             }
            Console.WriteLine("Are you ready to continue?");
         }
@@ -361,6 +361,8 @@ namespace Text_adventure
 
         static void Main(string[] args)
         {
+
+            enemys = JsonConvert.DeserializeObject<List<Enemy>>(File.ReadAllText("enemys.json"));
             LoadedB = JsonConvert.DeserializeObject<List<Building>>(File.ReadAllText("buildings.json"));
             dificulty = 3;
             bool run = true;
@@ -377,7 +379,6 @@ namespace Text_adventure
                                 bool alive = true;
                                 while (alive)
                                 {
-                                    enemys = JsonConvert.DeserializeObject<List<Enemy>>(File.ReadAllText("enemys.json"));
                                     try
                                     {
                                         List<Enemy> awalabel = new List<Enemy>();
