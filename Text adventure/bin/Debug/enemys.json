@@ -1,0 +1,702 @@
+[
+  {
+    "name": "Wolf Pup",
+    "hp": 8,
+    "level": 1,
+    "type": "beast",
+    "damage": 2
+  },
+  {
+    "name": "Wandering Wisp",
+    "hp": 6,
+    "level": 1,
+    "type": "spirit",
+    "damage": 1
+  },
+  {
+    "name": "Clockwork Mouse",
+    "hp": 10,
+    "level": 1,
+    "type": "construct",
+    "damage": 1
+  },
+  {
+    "name": "Tiny Ember",
+    "hp": 7,
+    "level": 1,
+    "type": "elemental",
+    "damage": 2
+  },
+  {
+    "name": "Dragon Hatchling",
+    "hp": 9,
+    "level": 1,
+    "type": "dragon",
+    "damage": 2
+  },
+  {
+    "name": "Young Fox",
+    "hp": 21,
+    "level": 2,
+    "type": "beast",
+    "damage": 2
+  },
+  {
+    "name": "Lantern Ghost",
+    "hp": 15,
+    "level": 2,
+    "type": "spirit",
+    "damage": 2
+  },
+  {
+    "name": "Copper Beetle",
+    "hp": 26,
+    "level": 2,
+    "type": "construct",
+    "damage": 1
+  },
+  {
+    "name": "Puddle Sprite",
+    "hp": 18,
+    "level": 2,
+    "type": "elemental",
+    "damage": 2
+  },
+  {
+    "name": "Young Moss Drake",
+    "hp": 23,
+    "level": 2,
+    "type": "dragon",
+    "damage": 3
+  },
+  {
+    "name": "Forest Wolf",
+    "hp": 34,
+    "level": 3,
+    "type": "beast",
+    "damage": 2
+  },
+  {
+    "name": "Whispering Shade",
+    "hp": 23,
+    "level": 3,
+    "type": "spirit",
+    "damage": 2
+  },
+  {
+    "name": "Wooden Guardian",
+    "hp": 42,
+    "level": 3,
+    "type": "construct",
+    "damage": 2
+  },
+  {
+    "name": "Breeze Sprite",
+    "hp": 29,
+    "level": 3,
+    "type": "elemental",
+    "damage": 3
+  },
+  {
+    "name": "Cave Drake",
+    "hp": 37,
+    "level": 3,
+    "type": "dragon",
+    "damage": 3
+  },
+  {
+    "name": "Wild Boar",
+    "hp": 47,
+    "level": 4,
+    "type": "beast",
+    "damage": 3
+  },
+  {
+    "name": "Dream Moth",
+    "hp": 32,
+    "level": 4,
+    "type": "spirit",
+    "damage": 3
+  },
+  {
+    "name": "Bronze Sentinel",
+    "hp": 58,
+    "level": 4,
+    "type": "construct",
+    "damage": 2
+  },
+  {
+    "name": "Stone Sprite",
+    "hp": 40,
+    "level": 4,
+    "type": "elemental",
+    "damage": 3
+  },
+  {
+    "name": "River Drake",
+    "hp": 52,
+    "level": 4,
+    "type": "dragon",
+    "damage": 4
+  },
+  {
+    "name": "Black Bear",
+    "hp": 62,
+    "level": 5,
+    "type": "beast",
+    "damage": 3
+  },
+  {
+    "name": "Moonlight Spirit",
+    "hp": 42,
+    "level": 5,
+    "type": "spirit",
+    "damage": 3
+  },
+  {
+    "name": "Clockwork Hound",
+    "hp": 76,
+    "level": 5,
+    "type": "construct",
+    "damage": 2
+  },
+  {
+    "name": "Flame Sprite",
+    "hp": 53,
+    "level": 5,
+    "type": "elemental",
+    "damage": 4
+  },
+  {
+    "name": "Ember Drake",
+    "hp": 68,
+    "level": 5,
+    "type": "dragon",
+    "damage": 4
+  },
+  {
+    "name": "Silver Lynx",
+    "hp": 77,
+    "level": 6,
+    "type": "beast",
+    "damage": 4
+  },
+  {
+    "name": "Mist Phantom",
+    "hp": 53,
+    "level": 6,
+    "type": "spirit",
+    "damage": 3
+  },
+  {
+    "name": "Iron Watcher",
+    "hp": 96,
+    "level": 6,
+    "type": "construct",
+    "damage": 3
+  },
+  {
+    "name": "Frost Sprite",
+    "hp": 66,
+    "level": 6,
+    "type": "elemental",
+    "damage": 4
+  },
+  {
+    "name": "Frost Drake",
+    "hp": 85,
+    "level": 6,
+    "type": "dragon",
+    "damage": 5
+  },
+  {
+    "name": "Mountain Lion",
+    "hp": 94,
+    "level": 7,
+    "type": "beast",
+    "damage": 4
+  },
+  {
+    "name": "Echo Spirit",
+    "hp": 65,
+    "level": 7,
+    "type": "spirit",
+    "damage": 4
+  },
+  {
+    "name": "Runic Puppet",
+    "hp": 117,
+    "level": 7,
+    "type": "construct",
+    "damage": 3
+  },
+  {
+    "name": "Storm Sprite",
+    "hp": 81,
+    "level": 7,
+    "type": "elemental",
+    "damage": 5
+  },
+  {
+    "name": "Storm Drake",
+    "hp": 103,
+    "level": 7,
+    "type": "dragon",
+    "damage": 6
+  },
+  {
+    "name": "Dire Wolf",
+    "hp": 113,
+    "level": 8,
+    "type": "beast",
+    "damage": 5
+  },
+  {
+    "name": "Twilight Wraith",
+    "hp": 77,
+    "level": 8,
+    "type": "spirit",
+    "damage": 4
+  },
+  {
+    "name": "Steel Guardian",
+    "hp": 139,
+    "level": 8,
+    "type": "construct",
+    "damage": 3
+  },
+  {
+    "name": "Earth Elemental",
+    "hp": 96,
+    "level": 8,
+    "type": "elemental",
+    "damage": 6
+  },
+  {
+    "name": "Forest Wyvern",
+    "hp": 123,
+    "level": 8,
+    "type": "dragon",
+    "damage": 6
+  },
+  {
+    "name": "Giant Stag",
+    "hp": 132,
+    "level": 9,
+    "type": "beast",
+    "damage": 5
+  },
+  {
+    "name": "Forest Apparition",
+    "hp": 90,
+    "level": 9,
+    "type": "spirit",
+    "damage": 5
+  },
+  {
+    "name": "Crystal Automaton",
+    "hp": 163,
+    "level": 9,
+    "type": "construct",
+    "damage": 4
+  },
+  {
+    "name": "Water Elemental",
+    "hp": 113,
+    "level": 9,
+    "type": "elemental",
+    "damage": 6
+  },
+  {
+    "name": "Crystal Wyvern",
+    "hp": 144,
+    "level": 9,
+    "type": "dragon",
+    "damage": 7
+  },
+  {
+    "name": "Thunder Ram",
+    "hp": 152,
+    "level": 10,
+    "type": "beast",
+    "damage": 6
+  },
+  {
+    "name": "Starlight Specter",
+    "hp": 104,
+    "level": 10,
+    "type": "spirit",
+    "damage": 5
+  },
+  {
+    "name": "Runic Golem",
+    "hp": 188,
+    "level": 10,
+    "type": "construct",
+    "damage": 4
+  },
+  {
+    "name": "Fire Elemental",
+    "hp": 130,
+    "level": 10,
+    "type": "elemental",
+    "damage": 7
+  },
+  {
+    "name": "Sunscale Wyvern",
+    "hp": 167,
+    "level": 10,
+    "type": "dragon",
+    "damage": 8
+  },
+  {
+    "name": "Frostfang Tiger",
+    "hp": 174,
+    "level": 11,
+    "type": "beast",
+    "damage": 6
+  },
+  {
+    "name": "Dream Walker",
+    "hp": 119,
+    "level": 11,
+    "type": "spirit",
+    "damage": 6
+  },
+  {
+    "name": "Obsidian Sentinel",
+    "hp": 215,
+    "level": 11,
+    "type": "construct",
+    "damage": 4
+  },
+  {
+    "name": "Ice Elemental",
+    "hp": 149,
+    "level": 11,
+    "type": "elemental",
+    "damage": 7
+  },
+  {
+    "name": "Moonlight Dragon",
+    "hp": 190,
+    "level": 11,
+    "type": "dragon",
+    "damage": 8
+  },
+  {
+    "name": "Ironhide Rhino",
+    "hp": 197,
+    "level": 12,
+    "type": "beast",
+    "damage": 7
+  },
+  {
+    "name": "Ancient Guardian Spirit",
+    "hp": 135,
+    "level": 12,
+    "type": "spirit",
+    "damage": 6
+  },
+  {
+    "name": "Silver Colossus",
+    "hp": 243,
+    "level": 12,
+    "type": "construct",
+    "damage": 5
+  },
+  {
+    "name": "Air Elemental",
+    "hp": 168,
+    "level": 12,
+    "type": "elemental",
+    "damage": 8
+  },
+  {
+    "name": "Silver Dragon",
+    "hp": 215,
+    "level": 12,
+    "type": "dragon",
+    "damage": 9
+  },
+  {
+    "name": "Stormwing Griffin",
+    "hp": 220,
+    "level": 13,
+    "type": "beast",
+    "damage": 7
+  },
+  {
+    "name": "Soul Lantern",
+    "hp": 151,
+    "level": 13,
+    "type": "spirit",
+    "damage": 7
+  },
+  {
+    "name": "Thunder Automaton",
+    "hp": 273,
+    "level": 13,
+    "type": "construct",
+    "damage": 5
+  },
+  {
+    "name": "Lightning Elemental",
+    "hp": 189,
+    "level": 13,
+    "type": "elemental",
+    "damage": 8
+  },
+  {
+    "name": "Thunder Dragon",
+    "hp": 241,
+    "level": 13,
+    "type": "dragon",
+    "damage": 9
+  },
+  {
+    "name": "Shadow Panther",
+    "hp": 245,
+    "level": 14,
+    "type": "beast",
+    "damage": 8
+  },
+  {
+    "name": "Nightmare Wraith",
+    "hp": 168,
+    "level": 14,
+    "type": "spirit",
+    "damage": 7
+  },
+  {
+    "name": "Mirror Golem",
+    "hp": 304,
+    "level": 14,
+    "type": "construct",
+    "damage": 5
+  },
+  {
+    "name": "Shadow Elemental",
+    "hp": 210,
+    "level": 14,
+    "type": "elemental",
+    "damage": 9
+  },
+  {
+    "name": "Shadow Dragon",
+    "hp": 269,
+    "level": 14,
+    "type": "dragon",
+    "damage": 10
+  },
+  {
+    "name": "Golden Griffin",
+    "hp": 272,
+    "level": 15,
+    "type": "beast",
+    "damage": 8
+  },
+  {
+    "name": "Dawn Spirit",
+    "hp": 186,
+    "level": 15,
+    "type": "spirit",
+    "damage": 7
+  },
+  {
+    "name": "Golden Colossus",
+    "hp": 336,
+    "level": 15,
+    "type": "construct",
+    "damage": 6
+  },
+  {
+    "name": "Light Elemental",
+    "hp": 233,
+    "level": 15,
+    "type": "elemental",
+    "damage": 9
+  },
+  {
+    "name": "Golden Dragon",
+    "hp": 298,
+    "level": 15,
+    "type": "dragon",
+    "damage": 11
+  },
+  {
+    "name": "Ancient Dire Bear",
+    "hp": 299,
+    "level": 16,
+    "type": "beast",
+    "damage": 9
+  },
+  {
+    "name": "Astral Phantom",
+    "hp": 205,
+    "level": 16,
+    "type": "spirit",
+    "damage": 8
+  },
+  {
+    "name": "Celestial Sentinel",
+    "hp": 370,
+    "level": 16,
+    "type": "construct",
+    "damage": 6
+  },
+  {
+    "name": "Magma Elemental",
+    "hp": 256,
+    "level": 16,
+    "type": "elemental",
+    "damage": 10
+  },
+  {
+    "name": "Volcanic Dragon",
+    "hp": 328,
+    "level": 16,
+    "type": "dragon",
+    "damage": 11
+  },
+  {
+    "name": "Worldwood Behemoth",
+    "hp": 328,
+    "level": 17,
+    "type": "beast",
+    "damage": 9
+  },
+  {
+    "name": "Starborn Spirit",
+    "hp": 225,
+    "level": 17,
+    "type": "spirit",
+    "damage": 8
+  },
+  {
+    "name": "Titan Guardian",
+    "hp": 406,
+    "level": 17,
+    "type": "construct",
+    "damage": 6
+  },
+  {
+    "name": "Tempest Elemental",
+    "hp": 281,
+    "level": 17,
+    "type": "elemental",
+    "damage": 11
+  },
+  {
+    "name": "Ancient Frost Dragon",
+    "hp": 359,
+    "level": 17,
+    "type": "dragon",
+    "damage": 12
+  },
+  {
+    "name": "Celestial Stag",
+    "hp": 357,
+    "level": 18,
+    "type": "beast",
+    "damage": 10
+  },
+  {
+    "name": "Eternal Wisp",
+    "hp": 245,
+    "level": 18,
+    "type": "spirit",
+    "damage": 9
+  },
+  {
+    "name": "Astral Colossus",
+    "hp": 442,
+    "level": 18,
+    "type": "construct",
+    "damage": 7
+  },
+  {
+    "name": "Crystal Elemental",
+    "hp": 306,
+    "level": 18,
+    "type": "elemental",
+    "damage": 11
+  },
+  {
+    "name": "Ancient Storm Dragon",
+    "hp": 391,
+    "level": 18,
+    "type": "dragon",
+    "damage": 13
+  },
+  {
+    "name": "Moonfang Behemoth",
+    "hp": 388,
+    "level": 19,
+    "type": "beast",
+    "damage": 10
+  },
+  {
+    "name": "Guardian of Dreams",
+    "hp": 266,
+    "level": 19,
+    "type": "spirit",
+    "damage": 9
+  },
+  {
+    "name": "Worldforge Titan",
+    "hp": 480,
+    "level": 19,
+    "type": "construct",
+    "damage": 7
+  },
+  {
+    "name": "Void Elemental",
+    "hp": 333,
+    "level": 19,
+    "type": "elemental",
+    "damage": 12
+  },
+  {
+    "name": "Ancient Star Dragon",
+    "hp": 425,
+    "level": 19,
+    "type": "dragon",
+    "damage": 13
+  },
+  {
+    "name": "Primordial Griffin",
+    "hp": 420,
+    "level": 20,
+    "type": "beast",
+    "damage": 11
+  },
+  {
+    "name": "Spirit of Safe Haven",
+    "hp": 288,
+    "level": 20,
+    "type": "spirit",
+    "damage": 10
+  },
+  {
+    "name": "Eternal World Guardian",
+    "hp": 520,
+    "level": 20,
+    "type": "construct",
+    "damage": 7
+  },
+  {
+    "name": "Primordial Elemental",
+    "hp": 360,
+    "level": 20,
+    "type": "elemental",
+    "damage": 12
+  },
+  {
+    "name": "Celestial Dragon",
+    "hp": 460,
+    "level": 20,
+    "type": "dragon",
+    "damage": 14
+  }
+]

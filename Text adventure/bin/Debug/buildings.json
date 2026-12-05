@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Straw Nest",
+    "cost": 5,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 1
+  },
+  {
+    "name": "Spirit Lantern",
+    "cost": 5,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 1
+  },
+  {
+    "name": "Repair Bench",
+    "cost": 5,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 1
+  },
+  {
+    "name": "Elemental Basin",
+    "cost": 5,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 1
+  },
+  {
+    "name": "Hatchling Nest",
+    "cost": 5,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 1
+  },
+  {
+    "name": "Woodland Den",
+    "cost": 12,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 2
+  },
+  {
+    "name": "Quiet Shrine",
+    "cost": 12,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 2
+  },
+  {
+    "name": "Clockwork Workshop",
+    "cost": 12,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 2
+  },
+  {
+    "name": "Fourfold Garden",
+    "cost": 12,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 2
+  },
+  {
+    "name": "Drake Roost",
+    "cost": 12,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 2
+  },
+  {
+    "name": "Forest Kennel",
+    "cost": 25,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 3
+  },
+  {
+    "name": "Dream Garden",
+    "cost": 25,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 3
+  },
+  {
+    "name": "Runic Forge",
+    "cost": 25,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 3
+  },
+  {
+    "name": "Elemental Well",
+    "cost": 25,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 3
+  },
+  {
+    "name": "Dragon Aviary",
+    "cost": 25,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 3
+  },
+  {
+    "name": "Beast Sanctuary",
+    "cost": 48,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 5
+  },
+  {
+    "name": "Moonlit Altar",
+    "cost": 48,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 5
+  },
+  {
+    "name": "Automaton Foundry",
+    "cost": 48,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 5
+  },
+  {
+    "name": "Primal Conduit",
+    "cost": 48,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 5
+  },
+  {
+    "name": "Crystal Dragon Lair",
+    "cost": 48,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 5
+  },
+  {
+    "name": "Wildlife Reserve",
+    "cost": 85,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 8
+  },
+  {
+    "name": "Astral Sanctuary",
+    "cost": 85,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 8
+  },
+  {
+    "name": "Crystal Laboratory",
+    "cost": 85,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 8
+  },
+  {
+    "name": "Storm Spire",
+    "cost": 85,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 8
+  },
+  {
+    "name": "Sky Sanctuary",
+    "cost": 85,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 8
+  },
+  {
+    "name": "Ancient Grove",
+    "cost": 140,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 12
+  },
+  {
+    "name": "Hall of Echoes",
+    "cost": 140,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 12
+  },
+  {
+    "name": "Titan Workshop",
+    "cost": 140,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 12
+  },
+  {
+    "name": "Elemental Nexus",
+    "cost": 140,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 12
+  },
+  {
+    "name": "Ancient Dragon Temple",
+    "cost": 140,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 12
+  },
+  {
+    "name": "Moonlit Preserve",
+    "cost": 220,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 18
+  },
+  {
+    "name": "Celestial Shrine",
+    "cost": 220,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 18
+  },
+  {
+    "name": "Celestial Forge",
+    "cost": 220,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 18
+  },
+  {
+    "name": "Primordial Sanctum",
+    "cost": 220,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 18
+  },
+  {
+    "name": "Starlight Citadel",
+    "cost": 220,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 18
+  },
+  {
+    "name": "Heart of the Wild",
+    "cost": 340,
+    "type": "healing",
+    "forType": "beast",
+    "incrument": 26
+  },
+  {
+    "name": "Eternal Spirit Haven",
+    "cost": 340,
+    "type": "healing",
+    "forType": "spirit",
+    "incrument": 26
+  },
+  {
+    "name": "Worldforge",
+    "cost": 340,
+    "type": "healing",
+    "forType": "construct",
+    "incrument": 26
+  },
+  {
+    "name": "Heart of the Elements",
+    "cost": 340,
+    "type": "healing",
+    "forType": "elemental",
+    "incrument": 26
+  },
+  {
+    "name": "Dragonheart Citadel",
+    "cost": 340,
+    "type": "healing",
+    "forType": "dragon",
+    "incrument": 26
+  }
+]
