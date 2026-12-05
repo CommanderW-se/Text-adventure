@@ -214,6 +214,7 @@ namespace Text_adventure
         static void Refereshbuilding()
         {
             if (AwalabelBuildings != null) AwalabelBuildings.Clear();
+            else AwalabelBuildings = new List<Building>();
             foreach (Building b in LoadedB)
             {
                 bool loaded = false;
@@ -221,11 +222,17 @@ namespace Text_adventure
                 {
                     foreach (Building built in You.Built)
                     {
-                        if (built.Type == b.Type) loaded = true;
                         if (built.Name == b.Name) loaded = true;
                     }
                 }
-                if (!loaded)
+                if (AwalabelBuildings != new List<Building>())
+                {
+                    foreach (Building built in AwalabelBuildings)
+                    {
+                        if (built.Type == b.Type && built.ForType == b.ForType) loaded = true;
+                    }
+                }
+                if (!loaded && AwalabelBuildings.Count != 3)
                 {
                     AwalabelBuildings.Add(b);
                 }
