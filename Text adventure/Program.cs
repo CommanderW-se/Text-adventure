@@ -110,13 +110,12 @@ namespace Text_adventure
             }
         public void LevelUpC()
         {
-            if (Xp > Level*10)
+            if (Xp >= Level*10)
             {
                 Xp = 0;
                 Level += 1;
                 Console.Clear();
-                Console.WriteLine($"You leveled up to {Level}. \n Nex level 0/100 Xp.");
-                Console.ReadLine();
+                Console.WriteLine($"You leveled up to {Level}. \n Nex level {Xp}/{Level*10} Xp.");
             }
         }
     }
@@ -184,7 +183,7 @@ namespace Text_adventure
             while (run)
             {
                 Console.Clear();
-                Console.WriteLine($"{You.Name}: {You.Hp}; {You.Xp}/{You.Level*10} {eny.Name, 10}: {eny.Hp}");
+                Console.WriteLine($"{You.Name}: {You.Hp} Hp ; {You.Xp}/{You.Level*10} Xp; Money:{You.Money} {eny.Name, 15}: {eny.Hp}");
                 Console.WriteLine("What tool do you wnat to do?");
                 eny.Hp = eny.Hp - You.Use();
                 if ("frendly" == eny.Tame())
@@ -241,6 +240,7 @@ namespace Text_adventure
         static void build()
         {
             Refereshbuilding();
+            Console.WriteLine($"Money: {You.Money}");
             foreach (Building b in AwalabelBuildings)
             {
                 b.Print();
@@ -293,6 +293,7 @@ namespace Text_adventure
                         break;
                     }
             }
+            Console.ReadLine();
         }
         static void Camp()
         {
