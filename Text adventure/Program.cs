@@ -413,7 +413,6 @@ namespace Text_adventure
             Console.WriteLine("2) Load");
             Console.WriteLine("3) Setings");
             Console.WriteLine("4) Exit");
-            Console.Write("> ");
             return GetNumber(1, 4);
         }
         static void Setting()
@@ -487,6 +486,7 @@ namespace Text_adventure
                                 try
                                 {
                                     You = JsonConvert.DeserializeObject<Caracter>(File.ReadAllText("save.json"));
+                                    load = true;
                                 }
                                 catch (Exception e)
                                 {
