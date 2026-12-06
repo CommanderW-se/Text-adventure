@@ -450,7 +450,7 @@ namespace Text_adventure
                     {
                         case 1:
                             {
-                                Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Ball", new int[] { 10, 3, 2 }, new string[] { "Trow", "Put down", "Roll" }) };
+                                Equpment[] eq = new Equpment[] { new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Hand", new int[] { 2, 3, 4 }, new string[] { "Pet", "Hug", "Ticle" }), new Equpment("Ball", new int[] { 5, 3, 2 }, new string[] { "Trow", "Put down", "Roll" }) };
                                 You = new Caracter(CaracterCreation(), 10, 1, 1, eq);
                                 bool alive = true;
                                 while (alive)
