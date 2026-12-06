@@ -71,6 +71,23 @@ namespace Text_adventure
             Built = built ?? new List<Building>();
             Money = money;
         }
+        static int GetNumber(int min, int max)
+        {
+            while (true)
+            {
+                Console.Write("> ");
+
+                if (int.TryParse(Console.ReadLine(), out int number))
+                {
+                    if (number >= min && number <= max)
+                    {
+                        return number;
+                    }
+                }
+
+                Console.WriteLine($"Enter a number between {min} and {max}.");
+            }
+        }
         public void AddFriend(Friend f)
         {
             if (Built != null)
@@ -124,17 +141,15 @@ namespace Text_adventure
             {
                 Console.WriteLine($"{i+1}) {Equpment[i].Name}");
             }
-            Console.Write("> ");
-            int v = Convert.ToInt32(Console.ReadLine());
+            int v = GetNumber(1, 3);
             
-                        Console.WriteLine();
-                        for (int i = 0; i < 3; i++)
-                        {
-                            Console.WriteLine($"{i+1}) {Equpment[v-1].Use[i]}");
-                        }
-                        Console.Write("> ");
-                        int b = Convert.ToInt32(Console.ReadLine());
-                        ret = Equpment[v - 1].Damage[b-1]*Level;
+            Console.WriteLine();
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"{i+1}) {Equpment[v-1].Use[i]}");
+            }
+            int b = GetNumber(1, 3);
+            ret = Equpment[v - 1].Damage[b-1]*Level;
             return ret;
             }
         public void LevelUpC()
@@ -205,6 +220,24 @@ namespace Text_adventure
         static List<Building> AwalabelBuildings { get; set; }
         static List<Building> LoadedB {  get; set; }
 
+        static int GetNumber(int min, int max)
+        {
+            while (true)
+            {
+                Console.Write("> ");
+
+                if (int.TryParse(Console.ReadLine(), out int number))
+                {
+                    if (number >= min && number <= max)
+                    {
+                        return number;
+                    }
+                }
+
+                Console.WriteLine($"Enter a number between {min} and {max}.");
+            }
+        }
+
         static void Batle(List<Enemy> enemys)
         {
             Enemy eny = enemys[random.Next(0,enemys.Count())];
@@ -213,7 +246,7 @@ namespace Text_adventure
             {
                 Console.Clear();
                 Console.WriteLine($"{You.Name}: {You.Hp} Hp ; {You.Xp}/{You.Level*10} Xp; Money:{You.Money} {eny.Name, 15}: {eny.Hp}");
-                Console.WriteLine("What tool do you wnat to do?");
+                Console.WriteLine("What tool do you wnat to use?");
                 eny.Hp = eny.Hp - You.Use();
                 if ("frendly" == eny.Tame())
                 {
@@ -275,7 +308,7 @@ namespace Text_adventure
                 b.Print();
             }
             Console.WriteLine("Wich one do you want to build?(4-none)");
-            int v = Convert.ToInt32(Console.ReadLine());
+            int v = GetNumber(1,4);
             switch(v)
             {
                 case 1:
@@ -330,7 +363,8 @@ namespace Text_adventure
             Console.WriteLine("Hi adwenturer. \n Do you need rest or anything else?");
             Console.WriteLine("1) Sleep");
             Console.WriteLine("2) Build");
-            int v = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("3) Save");
+            int v = GetNumber(1,3);
             bool saved = false;
             do
             {
@@ -380,7 +414,7 @@ namespace Text_adventure
             Console.WriteLine("3) Setings");
             Console.WriteLine("4) Exit");
             Console.Write("> ");
-            return Convert.ToInt32(Console.ReadLine());
+            return GetNumber(1, 4);
         }
         static void Setting()
         {
@@ -491,7 +525,7 @@ namespace Text_adventure
                         case 3:
                             {
                                 Setting();
-                                int v = Convert.ToInt32(Console.ReadLine());
+                                int v = GetNumber(1, 3);
                                 switch (v)
                                 {
                                     case 2:
