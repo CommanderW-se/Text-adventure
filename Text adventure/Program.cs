@@ -73,20 +73,23 @@ namespace Text_adventure
         }
         public void AddFriend(Friend f)
         {
-            foreach (Building b  in Built)
+            if (Built != null)
             {
-                if (f.Type == b.ForType)
+                foreach (Building b in Built)
                 {
-                   switch(b.Type)
+                    if (f.Type == b.ForType)
                     {
-                        case "healing":
-                            {
-                                f.Healing += b.Incrument;
-                                break;
-                            }
+                        switch (b.Type)
+                        {
+                            case "healing":
+                                {
+                                    f.Healing += b.Incrument;
+                                    break;
+                                }
+                        }
                     }
                 }
-            }
+            } 
             Friends.Add(f);
         } 
         public void NewBuilding(Building built)
@@ -438,9 +441,9 @@ namespace Text_adventure
                                     }
                                     catch (Exception e)
                                     {
-                                        Console.WriteLine("Try using a valid nunber.");
+                                        Console.WriteLine($"Try using a valid nunber.");
+                                        Console.ReadLine();
                                     }
-                                enemys.Clear();
                                 }
                                 break;
                             }
@@ -481,7 +484,6 @@ namespace Text_adventure
                                         {
                                             Console.WriteLine("Try using a valid nunber.");
                                         }
-                                        enemys.Clear();
                                     }
                                 }
                                 break;
