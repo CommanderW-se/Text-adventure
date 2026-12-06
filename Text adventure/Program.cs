@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.IO;
 using Newtonsoft.Json;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Text_adventure
 {
@@ -70,6 +71,24 @@ namespace Text_adventure
             Built = built ?? new List<Building>();
             Money = money;
         }
+        public void AddFriend(Friend f)
+        {
+            foreach (Building b  in Built)
+            {
+                if (f.Type == b.ForType)
+                {
+                   switch(b.Type)
+                    {
+                        case "healing":
+                            {
+                                f.Healing += b.Incrument;
+                                break;
+                            }
+                    }
+                }
+            }
+            Friends.Add(f);
+        } 
         public void NewBuilding(Building built)
         {
             bool non = true;
@@ -77,8 +96,15 @@ namespace Text_adventure
             {
                 if (friend.Type == built.ForType)
                 {
-                    friend.Healing += built.Incrument;
-                    non = false;
+                    switch (built.Type)
+                    {
+                        case "healing":
+                            {
+                                friend.Healing += built.Incrument;
+                                non = false;
+                                break;
+                            }
+                    }
                 }
             }
             if (non) Console.WriteLine("No walid friends to upgrade");
@@ -190,7 +216,7 @@ namespace Text_adventure
                 {
                     Console.WriteLine($"The {eny.Name} got tamed.");
                     Friend f = new Friend(eny.Name, eny.Level, eny.Type, eny.Damage, eny);
-                    You.Friends.Add(f);
+                    You.AddFriend(f);
                     Console.WriteLine($"You gaine {eny.Level * eny.Damage* You.Coziness} Xp");
                     You.Xp += Convert.ToInt32(eny.Level * eny.Damage * You.Coziness);
                     You.Money += eny.Level * 2;
@@ -302,21 +328,35 @@ namespace Text_adventure
             Console.WriteLine("1) Sleep");
             Console.WriteLine("2) Build");
             int v = Convert.ToInt32(Console.ReadLine());
-            switch(v)
+            bool saved = false;
+            do
             {
-                case 1:
-                    {
-                        Console.WriteLine("Rest whell my friend.");
-                        You.Coziness += 0.1;
-                        Healing();
-                        break;
-                    }
-                case 2:
-                    {
-                        build();
-                        break;
-                    }
+                switch (v)
+                {
+                    case 1:
+                        {
+                            Console.WriteLine("Rest whell my friend.");
+                            You.Coziness += 0.1;
+                            Healing();
+                            Console.ReadLine();
+                            break;
+                        }
+                    case 2:
+                        {
+                            build();
+                            break;
+                        }
+                    case 3:
+                        {
+                            string json = JsonConvert.SerializeObject(You, Formatting.Indented);
+                            File.WriteAllText("save.json", json);
+                            Console.WriteLine("Sucsesfully saved your game.");
+                            Console.ReadLine();
+                            break;
+                        }
+                }
             }
+            while (saved);
         }
         static void Healing()
         {
@@ -401,6 +441,48 @@ namespace Text_adventure
                                         Console.WriteLine("Try using a valid nunber.");
                                     }
                                 enemys.Clear();
+                                }
+                                break;
+                            }
+                        case 2:
+                            {
+                                bool load = false;
+                                try
+                                {
+                                    You = JsonConvert.DeserializeObject<Caracter>(File.ReadAllText("save.json"));
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine("No saved data found.");
+                                }
+                                if (load)
+                                {
+                                    bool alive = true;
+                                    while (alive)
+                                    {
+                                        try
+                                        {
+                                            List<Enemy> awalabel = new List<Enemy>();
+                                            foreach (Enemy enemy in enemys)
+                                            {
+                                                if (enemy.Level <= You.Level) awalabel.Add(enemy);
+                                            }
+                                            Batle(awalabel);
+                                            if (You.Hp > 0)
+                                            {
+                                                Healing();
+                                                Console.ReadLine();
+                                            }
+                                            else alive = false;
+                                            if (You.Xp == 0) Camp();
+
+                                        }
+                                        catch (Exception e)
+                                        {
+                                            Console.WriteLine("Try using a valid nunber.");
+                                        }
+                                        enemys.Clear();
+                                    }
                                 }
                                 break;
                             }
